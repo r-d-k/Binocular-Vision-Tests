@@ -2,40 +2,40 @@
 #labels Featured
 
 = Introduction =
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/introduction/aboutProgram.html About program]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/introduction/features.html Features]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/introduction/requirements.html Requirements]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/introduction/contact.html Contact]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/introduction/license.html License]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/introduction/aboutProgram.html About program]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/introduction/features.html Features]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/introduction/requirements.html Requirements]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/introduction/contact.html Contact]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/introduction/license.html License]
 
 
 = User guide =
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/userGuide/whereToStart.html Where to start]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/userGuide/connectingGlasses.html Connecting glasses]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/userGuide/systemSettings.html System settings]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/userGuide/whereToStart.html Where to start]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/userGuide/connectingGlasses.html Connecting glasses]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/userGuide/systemSettings.html System settings]
 
 
 = User interface =
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/menuFile.html Menu File]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/menuConfiguration.html Menu Configuration]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/menuHelp.html Menu Help]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/tabSettings.html Tab Settings]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/tabPatient.html Tab Patient]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/tabTests.html Tab Tests]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/tabSynoptiscope.html Tab Synoptiscope]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tabs/tabResults.html Tab Results]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/menuFile.html Menu File]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/menuConfiguration.html Menu Configuration]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/menuHelp.html Menu Help]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/tabSettings.html Tab Settings]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/tabPatient.html Tab Patient]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/tabTests.html Tab Tests]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/tabSynoptiscope.html Tab Synoptiscope]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tabs/tabResults.html Tab Results]
 
 
 = Test description =
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/testControl.html Test control]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/pictureInterpretation.html Picture interpretation]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/crossTests.html Cross tests]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/bracketTests.html Bracket tests]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/triangleTest.html Triangle test]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/stereobalance.html Stereobalance]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/pointerTests.html Pointer tests]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/vectographicalTests.html Vectographical tests]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/randomDotTests.html Random dot tests]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/simPercTests.html Tests for simultaneous perception]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/fusionTests.html Tests for fusion]
-  * [http://vision2.googlecode.com/svn/trunk/src/docs/help/en/tests/stereopsisTests.html Tests for stereopsis]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/testControl.html Test control]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/pictureInterpretation.html Picture interpretation]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/crossTests.html Cross tests]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/bracketTests.html Bracket tests]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/triangleTest.html Triangle test]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/stereobalance.html Stereobalance]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/pointerTests.html Pointer tests]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/vectographicalTests.html Vectographical tests]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/randomDotTests.html Random dot tests]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/simPercTests.html Tests for simultaneous perception]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/fusionTests.html Tests for fusion]
+  * [https://github.com/r-d-k/Binocular-Vision-Tests/blob/main/trunk/src/docs/help/en/tests/stereopsisTests.html Tests for stereopsis]
