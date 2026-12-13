@@ -70,7 +70,7 @@ jobs:
           COMMON=(
             --name "$APP_NAME"
             --app-version "$VERSION"
-            --vendor "Robert Karpinski"
+            --vendor "Robert Damian Karpinski"
             --description "Binocular vision tests with shutter glasses"
             --input build/jar
             --main-jar vision2.jar
