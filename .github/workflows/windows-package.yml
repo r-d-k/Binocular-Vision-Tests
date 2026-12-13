@@ -73,6 +73,9 @@ jobs:
             --input build/jar
             --main-jar vision2.jar
             --main-class pl.rdk.vision2.UserInterface
+            # Tests rely on 1-physical-pixel line interleaving for shutter glasses;
+            # Windows display scaling (125%/150%/...) would break it, so render 1:1.
+            --java-options "-Dsun.java2d.uiScale=1"
             --add-modules java.base,java.desktop,jdk.localedata
             --jlink-options "--strip-debug --no-header-files --no-man-pages --strip-native-commands --include-locales=en,pl"
           )
