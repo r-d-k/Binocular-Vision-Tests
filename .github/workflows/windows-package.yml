@@ -1,9 +1,11 @@
-name: Windows package
+name: Windows package and JAR
 
 # Builds a Windows version of Vision2 that does not need Java installed:
 #  - Vision2-<version>.msi             installer (per-user, no admin rights needed)
 #  - Vision2-<version>-windows-x64.zip portable version (unzip and run Vision2.exe)
 # Both bundle a trimmed Java runtime created by jlink/jpackage.
+# Plus a cross-platform jar for other systems:
+#  - Vision2-<version>.jar             needs Java 8 or newer (java -jar Vision2-<version>.jar)
 #
 # Runs on every pull request / push to main (files available under the run's "Artifacts"),
 # manually from the Actions tab, and on tags like v1.1.0, where it also attaches the files
@@ -68,7 +70,7 @@ jobs:
           COMMON=(
             --name "$APP_NAME"
             --app-version "$VERSION"
-            --vendor "Robert Karpinski"
+            --vendor "Robert Damian Karpinski"
             --description "Binocular vision tests with shutter glasses"
             --input build/jar
             --main-jar vision2.jar
@@ -103,6 +105,15 @@ jobs:
             echo "Application exited early"; exit 1
           fi
           taskkill //F //IM "$APP_NAME.exe" || true
+
+      # Cross-platform jar (Linux, macOS, Windows with Java installed), compiled for Java 8.
+      - name: Build Java 8 jar for other systems
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          JAVA_RELEASE=8 packaging/build-jar.sh
+          cp build/jar/vision2.jar "dist/$APP_NAME-$VERSION.jar"
+          ls -la dist
 
       - uses: actions/upload-artifact@v4
         with:

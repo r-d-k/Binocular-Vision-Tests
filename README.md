@@ -28,7 +28,9 @@ arrow keys. A patient with a binocular vision error sees a deformed test and
 
 Ready-made versions are on the [Releases](https://github.com/r-d-k/Binocular-Vision-Tests/releases)
 page. For Windows, take the `.msi` installer or the portable `-windows-x64.zip`;
-both include Java, so nothing else has to be installed. Changes between versions
+both include Java, so nothing else has to be installed. On Linux, macOS or any
+system with Java 8 or newer installed, take `Vision2-<version>.jar` and run it with
+`java -jar Vision2-<version>.jar`. Changes between versions
 are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Hardware requirements
@@ -80,7 +82,7 @@ current Java versions.
 
 ## License
 
-Copyright (C) 2010 Robert Karpinski
+Copyright (C) 2010 Robert Damian Karpinski
 
 Vision2 is free software: you can redistribute it and/or modify it under the terms
 of the GNU General Public License as published by the Free Software Foundation,
@@ -111,7 +113,9 @@ synoptoforu. Interfejs i pomoc są dostępne po polsku i angielsku.
 Gotowe wersje do pobrania są na stronie
 [Releases](https://github.com/r-d-k/Binocular-Vision-Tests/releases). Dla Windows
 wybierz instalator `.msi` albo przenośne archiwum `-windows-x64.zip`; oba zawierają
-Javę. Historia zmian: [CHANGELOG.md](CHANGELOG.md).
+Javę. Na Linuksie, macOS lub innym systemie z zainstalowaną Javą 8 lub nowszą
+pobierz `Vision2-<wersja>.jar` i uruchom poleceniem `java -jar Vision2-<wersja>.jar`.
+Historia zmian: [CHANGELOG.md](CHANGELOG.md).
 
 Uruchomienie z pliku JAR: `java -jar vision2.jar` (Java 8 lub nowsza). Instrukcja budowania
 znajduje się wyżej, w sekcji *Building*.
