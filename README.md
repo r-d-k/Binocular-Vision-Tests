@@ -32,6 +32,10 @@ arrow keys. A patient with a binocular vision error sees a deformed test and
   800×600 and at least 100 Hz)
 - Optionally a second monitor for the examiner interface
 
+> **Note:** The program has only been tested with eDimensional shutter glasses
+> on a CRT monitor. Shutter glasses of this kind need a CRT; on LCD or other
+> modern displays the stereo effect will most likely not work.
+
 ## Software requirements
 
 - Java Runtime Environment 8 or newer (tested on JDK 21)
@@ -92,6 +96,11 @@ strzałkami, a program na tej podstawie wylicza wielkość wady widzenia obuoczn
 Program zawiera m.in. testy krzyżowy, nawiasowe, wskaźnikowe, trójkątny,
 stereorównowagę, testy wektograficzne i losowych punktów oraz test podobny do
 synoptoforu. Interfejs i pomoc są dostępne po polsku i angielsku.
+
+> **Uwaga:** Program był testowany wyłącznie z okularami migawkowymi marki
+> eDimensional i monitorem kineskopowym (CRT). Takie okulary wymagają monitora
+> kineskopowego; na monitorach LCD i innych współczesnych wyświetlaczach efekt
+> stereo najprawdopodobniej nie zadziała.
 
 Uruchomienie: `java -jar vision2.jar` (Java 8 lub nowsza). Instrukcja budowania
 znajduje się wyżej, w sekcji *Building*.
