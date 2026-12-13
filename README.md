@@ -24,6 +24,13 @@ arrow keys. A patient with a binocular vision error sees a deformed test and
 - Patient data and examination results saved to disk for later comparison
 - User interface and built-in help in English and Polish
 
+## Download
+
+Ready-made versions are on the [Releases](https://github.com/r-d-k/Binocular-Vision-Tests/releases)
+page. For Windows, take the `.msi` installer or the portable `-windows-x64.zip`;
+both include Java, so nothing else has to be installed. Changes between versions
+are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Hardware requirements
 
 - Shutter glasses that show odd screen lines to one eye and even lines to the
@@ -101,7 +108,12 @@ synoptoforu. Interfejs i pomoc są dostępne po polsku i angielsku.
 > eDimensional i monitorem kineskopowym (CRT). Działanie na współczesnym sprzęcie
 > (np. monitorach LCD) wymaga sprawdzenia.
 
-Uruchomienie: `java -jar vision2.jar` (Java 8 lub nowsza). Instrukcja budowania
+Gotowe wersje do pobrania są na stronie
+[Releases](https://github.com/r-d-k/Binocular-Vision-Tests/releases). Dla Windows
+wybierz instalator `.msi` albo przenośne archiwum `-windows-x64.zip`; oba zawierają
+Javę. Historia zmian: [CHANGELOG.md](CHANGELOG.md).
+
+Uruchomienie z pliku JAR: `java -jar vision2.jar` (Java 8 lub nowsza). Instrukcja budowania
 znajduje się wyżej, w sekcji *Building*.
 
 Licencja: GNU GPL w wersji 3 lub późniejszej (plik [LICENSE](LICENSE)).
