@@ -2,13 +2,35 @@ package pl.rdk.vision2.library;
 
 import pl.rdk.vision2.tests.*;
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.TexturePaint;
 import java.awt.image.BufferedImage;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+import javax.swing.ImageIcon;
 import pl.rdk.vision2.figures.TriangleFigure;
 
 public class Functions {
+
+    /** Rozmiary ikony programu dostępne w /pl/rdk/vision2/icons/app/ */
+    private static final int[] APP_ICON_SIZES = {16, 32, 48, 64, 128, 256};
+
+    /**
+     * @return Ikona programu w kilku rozmiarach (do JFrame.setIconImages)
+     */
+    public static List<Image> getAppIcons() {
+        List<Image> icons = new ArrayList<Image>();
+        for (int size : APP_ICON_SIZES) {
+            URL url = Functions.class.getResource("/pl/rdk/vision2/icons/app/vision2-" + size + ".png");
+            if (url != null) {
+                icons.add(new ImageIcon(url).getImage());
+            }
+        }
+        return icons;
+    }
 
     /**
      * @param oko

@@ -11,6 +11,7 @@
 
 package pl.rdk.vision2;
 
+import pl.rdk.vision2.library.Functions;
 import java.util.ResourceBundle;
 import pl.rdk.vision2.tests.Test;
 
@@ -27,6 +28,7 @@ public class TestHelper extends javax.swing.JFrame {
         this.t=t;
         labels = ResourceBundle.getBundle("pl/rdk/vision2/languages/i18n");
         initComponents();
+        setIconImages(Functions.getAppIcons());
     }
 
     @SuppressWarnings("unchecked")
