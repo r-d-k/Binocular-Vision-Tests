@@ -1,5 +1,6 @@
 package pl.rdk.vision2.data;
 
+import java.math.RoundingMode;
 import java.math.BigDecimal;
 
 /**
@@ -56,7 +57,7 @@ public class SettingsData {
         double wada=biezaca-oryginalna;
         wada=wada/oryginalna;
         wada=wada*100;
-        return Double.toString(((new BigDecimal(wada)).setScale(2, BigDecimal.ROUND_UP)).doubleValue()); 
+        return Double.toString(((new BigDecimal(wada)).setScale(2, RoundingMode.UP)).doubleValue()); 
     }
       
     /** oblicza wadę pionową */
@@ -75,7 +76,7 @@ public class SettingsData {
         wada=Math.atan(wada);
         wada=radiany2stopnie(wada);
         wada=wada*60;
-        return ((new BigDecimal(wada)).setScale(2, BigDecimal.ROUND_UP)).doubleValue();       
+        return ((new BigDecimal(wada)).setScale(2, RoundingMode.UP)).doubleValue();       
     }
     
     /** przelicza wymiary poziome w pixelach na centymetry */

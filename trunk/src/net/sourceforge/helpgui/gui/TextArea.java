@@ -57,7 +57,7 @@ public class TextArea extends JTextPane implements Printable{
 			try {
 			
 				/** URL of the web page */
-				URL url = new URL(TextArea.class.getResource(MainFrame.helpPath+"/"+page.getTarget()).toString());
+				URL url = TextArea.class.getResource(MainFrame.helpPath+"/"+page.getTarget());
 
 				/** Set the URL page to the current TextPane */
 		    setPage(url);

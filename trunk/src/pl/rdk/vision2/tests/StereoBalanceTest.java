@@ -1,5 +1,6 @@
 package pl.rdk.vision2.tests;
 
+import java.math.RoundingMode;
 import pl.rdk.vision2.library.TestName;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -167,7 +168,7 @@ public class StereoBalanceTest extends JPanel implements KeyListener {
             wada=2.0*100.0*wysrodkowanie/rozsuniecie;
         else
             wada=0;
-        result =  Double.toString(((new BigDecimal(wada)).setScale(1, BigDecimal.ROUND_UP)).doubleValue());
+        result =  Double.toString(((new BigDecimal(wada)).setScale(1, RoundingMode.UP)).doubleValue());
         result+= "% / ";
         result+= t.userInterface.getUstawienia().wadaPozioma(rozsuniecie);
         result+= "'";

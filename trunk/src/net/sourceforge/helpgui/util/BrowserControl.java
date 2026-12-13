@@ -56,7 +56,7 @@ public class BrowserControl {
 			Object basicService = serManClass.getMethod("lookup", stringParam)
 				.invoke(serManClass, new Object[] {"javax.jnlp.BasicService"});
 			basSerClass.getMethod("showDocument", urlParam)
-				.invoke(basicService, new Object[] {new URL(url)});
+				.invoke(basicService, new Object[] {java.net.URI.create(url).toURL()});
 
 			return true;
 		} catch(Exception e) {

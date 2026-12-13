@@ -12,6 +12,8 @@ import pl.rdk.vision2.library.TestName;
 
     /** PRZECHOWUJE WYNIK POJEDYNCZEGO TESTU  */
 public class ResultData implements Serializable {
+    /** stała wartość, aby pliki .vis zapisane wcześniejszymi wersjami dało się nadal wczytać */
+    private static final long serialVersionUID = -6244721735027988754L;
     /* PRYWATNE */
     private Date data; 
     private int nrTestu;
@@ -42,16 +44,16 @@ public class ResultData implements Serializable {
     public String getData(){
         SimpleDateFormat sdf;
         if(isToday(data))
-            sdf = new SimpleDateFormat("HH:mm:ss", new Locale("pl","PL"));
+            sdf = new SimpleDateFormat("HH:mm:ss", Locale.forLanguageTag("pl-PL"));
         else
-            sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", new Locale("pl","PL"));
+            sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.forLanguageTag("pl-PL"));
         return sdf.format(data);
     }
     
     /** zwraca pełną datę wykonania testu */
     public String getFullData(){
         SimpleDateFormat sdf;
-        sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", new Locale("pl","PL"));
+        sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.forLanguageTag("pl-PL"));
         return sdf.format(data);
     }
     

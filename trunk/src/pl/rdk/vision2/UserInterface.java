@@ -5,6 +5,7 @@ import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
@@ -55,6 +56,24 @@ public class UserInterface extends javax.swing.JFrame {
 
     public AbstractTableModel getModelTabeli() {
         return modelTabeli;
+    }
+
+    /**
+     * Przepisuje dane pacjenta z pól formularza do obiektu pacjenta.
+     * Pola są zapisywane przy utracie fokusu, ale wybranie polecenia z menu
+     * nie odbiera fokusu, więc ostatnia zmiana mogłaby nie trafić do pliku.
+     */
+    private void przepiszDanePacjenta() {
+        pacjent.setImie(imie.getText());
+        pacjent.setNazwisko(nazwisko.getText());
+        pacjent.setWiek(wiek.getText());
+        pacjent.setOpis(opis.getText());
+        pacjent.setSferaPrawa(sferaPrawa.getText());
+        pacjent.setSferaLewa(sferaLewa.getText());
+        pacjent.setCylinderPrawy(cylinderPrawy.getText());
+        pacjent.setCylinderLewy(cylinderLewy.getText());
+        pacjent.setOsPrawa(osPrawa.getText());
+        pacjent.setOsLewa(osLewa.getText());
     }
 
     /** Centrowanie okienka */
@@ -1700,6 +1719,9 @@ public class UserInterface extends javax.swing.JFrame {
         int wybor = fileChooser.showSaveDialog(this);
         if (wybor == JFileChooser.APPROVE_OPTION) {
             File plik = fileChooser.getSelectedFile();
+            // ustawienie właściwego rozszerzenia (przed zapisem, aby sprawdzić właściwy plik)
+            if(! plik.getName().toLowerCase().endsWith(".vis"))
+                plik = new File(plik.getPath()+".vis");
             // upewniamy się, czy użytkownik na pewno chce nadpisać
             if(plik.exists()){
                 int wybrano = JOptionPane.showConfirmDialog(this, labels.getString("fileExistsErrorText"), labels.getString("fileExistsError"), JOptionPane.OK_CANCEL_OPTION);
@@ -1708,10 +1730,8 @@ public class UserInterface extends javax.swing.JFrame {
                 }
             }
             try {
+                przepiszDanePacjenta();
                 pacjent.save(plik);
-                // ustawienie właściwego rozszerzenia
-                if(! plik.getName().endsWith(".vis"))
-                    plik.renameTo(new File(plik.getPath()+".vis"));
             } catch (Exception e) {
                 showError(e);
             }
@@ -2048,6 +2068,9 @@ public class UserInterface extends javax.swing.JFrame {
         int wybor = fileChooser.showSaveDialog(this);
         if (wybor == JFileChooser.APPROVE_OPTION) {
             File plik = fileChooser.getSelectedFile();
+            // ustawienie właściwego rozszerzenia (przed zapisem, aby sprawdzić właściwy plik)
+            if(! plik.getName().toLowerCase().endsWith(".txt"))
+                plik = new File(plik.getPath()+".txt");
             // upewniamy się, czy użytkownik na pewno chce nadpisać plik
             if(plik.exists()){
                 int wybrano = JOptionPane.showConfirmDialog(this, labels.getString("fileExistsErrorText"), labels.getString("fileExistsError"), JOptionPane.OK_CANCEL_OPTION);
@@ -2056,13 +2079,11 @@ public class UserInterface extends javax.swing.JFrame {
                 }
             }
             try {
-                if(Locale.getDefault().equals(new Locale("pl","PL")))
+                przepiszDanePacjenta();
+                if(Locale.getDefault().equals(Locale.forLanguageTag("pl-PL")))
                     pacjent.exportPl(plik);
                 else
                     pacjent.exportEn(plik);
-                // ustawienie właściwego rozszerzenia
-                if(! plik.getName().endsWith(".txt"))
-                    plik.renameTo(new File(plik.getPath()+".txt"));
             } catch (Exception e) {
                 showError(e);
             }
@@ -2205,7 +2226,7 @@ public class UserInterface extends javax.swing.JFrame {
         net.sourceforge.helpgui.gui.MainFrame helpFrame;
 
         // wybór właściwych lokali
-        if(Locale.getDefault().equals(new Locale("pl","PL"))){
+        if(Locale.getDefault().equals(Locale.forLanguageTag("pl-PL"))){
             helpFrame = new net.sourceforge.helpgui.gui.MainFrame("/docs/help/pl/","plastic");
         }else{
             helpFrame = new net.sourceforge.helpgui.gui.MainFrame("/docs/help/en/","plastic");
@@ -2260,9 +2281,9 @@ public class UserInterface extends javax.swing.JFrame {
             // zaokrąglenie ilości minut
             String iloscMinutString;
             if (iloscMinut < 1) {
-                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(1, BigDecimal.ROUND_UP)).toString();
+                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(1, RoundingMode.UP)).toString();
             } else {
-                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(0, BigDecimal.ROUND_UP)).toString();
+                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(0, RoundingMode.UP)).toString();
             }
             // wszystko ok, test się wykona
             new pl.rdk.vision2.tests.VectographicTest(this, iloscMinutString, rozsuniecie);
@@ -2287,9 +2308,9 @@ public class UserInterface extends javax.swing.JFrame {
             // zaokrąglenie ilości minut
             String iloscMinutString;
             if (iloscMinut < 1) {
-                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(1, BigDecimal.ROUND_UP)).toString();
+                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(1, RoundingMode.UP)).toString();
             } else {
-                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(0, BigDecimal.ROUND_UP)).toString();
+                iloscMinutString = ((new BigDecimal(iloscMinut)).setScale(0, RoundingMode.UP)).toString();
             }
             // wszystko ok, test się wykona
             new pl.rdk.vision2.tests.RandomDotTest(this, iloscMinutString, rozsuniecie);
@@ -2397,6 +2418,14 @@ public class UserInterface extends javax.swing.JFrame {
     }
 
     public static void main(String args[]) {
+        // Testy wymagają przeplotu linii co jeden fizyczny piksel (parzyste linie
+        // dla jednego oka, nieparzyste dla drugiego). Od Javy 9 Swing skaluje obraz
+        // zgodnie ze skalowaniem ekranu w systemie (np. 125%, 150%), co niszczy
+        // przeplot. Wyłączamy skalowanie, o ile użytkownik nie ustawił go sam.
+        // Musi się to stać przed pierwszym użyciem AWT/Swing.
+        if (System.getProperty("sun.java2d.uiScale") == null) {
+            System.setProperty("sun.java2d.uiScale", "1");
+        }
         java.awt.EventQueue.invokeLater(new Runnable() {
 
             public void run() {
