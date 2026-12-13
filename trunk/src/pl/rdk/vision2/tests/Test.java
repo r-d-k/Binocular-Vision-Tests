@@ -1,5 +1,6 @@
 package pl.rdk.vision2.tests;
 
+import pl.rdk.vision2.library.Functions;
 import java.awt.GraphicsConfiguration;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
@@ -59,6 +60,7 @@ public class Test {
         graphicsConf = device.getDefaultConfiguration();
         frame = new JFrame(Configuration.NAME, graphicsConf);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.setIconImages(Functions.getAppIcons());
         frame.setLayout(null);
         frame.add((Component) panel);
         frame.addKeyListener((KeyListener) panel);

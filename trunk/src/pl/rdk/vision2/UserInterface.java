@@ -1,5 +1,6 @@
 package pl.rdk.vision2;
 
+import pl.rdk.vision2.library.Functions;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
@@ -39,6 +40,7 @@ public class UserInterface extends javax.swing.JFrame {
 
         // inicjacja kontrolek swinga i centrowanie
         initComponents();
+        setIconImages(Functions.getAppIcons());
         wycentruj();
         ((DefaultTableCellRenderer) tabelaWynikow.getDefaultRenderer(tabelaWynikow.getClass())).setHorizontalAlignment(SwingConstants.CENTER);
 
