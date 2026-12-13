@@ -11,9 +11,10 @@ RELEASE="${JAVA_RELEASE:-21}"
 rm -rf "$OUT/classes" "$OUT/jar"
 mkdir -p "$OUT/classes" "$OUT/jar"
 
-# Compile all sources.
-find "$SRC" -name '*.java' > "$OUT/sources.txt"
-javac -nowarn --release "$RELEASE" -encoding UTF-8 -d "$OUT/classes" @"$OUT/sources.txt"
+# Compile all sources. Paths in the list are relative to $SRC so that javac on
+# Windows (run from Git Bash) can read them; MSYS paths like /d/a/... would not work.
+(cd "$SRC" && find . -name '*.java' > ../../build/sources.txt \
+  && javac -nowarn --release "$RELEASE" -encoding UTF-8 -d ../../build/classes @../../build/sources.txt)
 
 # Copy resources (images, help pages, translations), skipping sources and NetBeans .form files.
 (cd "$SRC" && find . -type f ! -name '*.java' ! -name '*.form' -print0 \
