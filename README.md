@@ -68,8 +68,13 @@ jar --create --file vision2.jar --main-class pl.rdk.vision2.UserInterface \
     -C build/classes .
 ```
 
-The NetBeans project still targets Java 1.5, which modern JDKs no longer accept;
-set source/target to 8 or newer in the project properties before building with Ant.
+The NetBeans project targets Java 8. Current JDKs (tested with JDK 25) still accept
+that, but warn that support for it will be removed in a future release.
+
+To work in VS Code, install the *Extension Pack for Java*, open the repository
+folder and press F5. Do not edit the `GEN-BEGIN`/`GEN-END` sections in
+`UserInterface.java` and `TestHelper.java` by hand: NetBeans generates them from
+the `.form` files.
 
 ## Running
 

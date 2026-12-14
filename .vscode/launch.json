@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Vision2",
+      "request": "launch",
+      "mainClass": "pl.rdk.vision2.UserInterface"
+    }
+  ]
+}
